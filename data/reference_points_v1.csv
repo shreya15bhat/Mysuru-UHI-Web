@@ -1,0 +1,12 @@
+system:index,B11,B12,B2,B3,B4,B8,LST_Celsius,class,class_id,name,.geo
+0_0,0.1964,0.1292,0.0534,0.07,0.0723,0.2269,38.2942,Water,0,Kukkarahalli Lake,"{""geodesic"":false,""type"":""Point"",""coordinates"":[76.61501987857949,12.314959314230315]}"
+1_0,0.4205,0.2965,0.0848,0.1139,0.1755,0.2805,41.84098,Water,0,Karanji Lake,"{""geodesic"":false,""type"":""Point"",""coordinates"":[76.67403919274614,12.286123393610078]}"
+2_0,0.2956,0.2489,0.1005,0.128,0.1662,0.2506,44.51356,Water,0,Lingambudhi Lake,"{""geodesic"":false,""type"":""Point"",""coordinates"":[76.60801301936336,12.265102815961681]}"
+3_0,0.2673,0.1871,0.0747,0.1047,0.129,0.2779,39.593796,Dense vegetation,1,Kukkarahalli Park,"{""geodesic"":false,""type"":""Point"",""coordinates"":[76.60989948146,12.314959314230315]}"
+4_0,0.36299998,0.3087,0.15195,0.1724,0.2013,0.29385,37.820885,Dense vegetation,1,Chamundi Hills,"{""geodesic"":false,""type"":""Point"",""coordinates"":[76.66999677396761,12.269953718495927]}"
+5_0,0.3534,0.3127,0.0964,0.1291,0.1866,0.2719,47.39362,Dense vegetation,1,Candidate wooded area,"{""geodesic"":false,""type"":""Point"",""coordinates"":[76.57001428284511,12.320079711349797]}"
+6_0,0.3698,0.3227,0.1464,0.1756,0.2236,0.2681,43.364216,Built-up,2,Palace urban area,"{""geodesic"":false,""type"":""Point"",""coordinates"":[76.6549050771944,12.304988014576589]}"
+7_0,0.2515,0.2178,0.1033,0.1243,0.1556,0.2116,41.16999,Built-up,2,Vijayanagar,"{""geodesic"":false,""type"":""Point"",""coordinates"":[76.61987078111373,12.349993610310976]}"
+8_0,0.229,0.2131,0.123,0.1407,0.1533,0.1918,43.099327,Built-up,2,Central urban area,"{""geodesic"":false,""type"":""Point"",""coordinates"":[76.6549050771944,12.314959314230315]}"
+10_0,0.1919,0.1413,0.0502,0.063,0.0686,0.1614,43.207672,Industrial,3,Metagalli candidate,"{""geodesic"":false,""type"":""Point"",""coordinates"":[76.65005417466016,12.359964909964702]}"
+13_0,0.2943,0.2306,0.0743,0.0986,0.1351,0.2309,41.536995,Bare soil,4,Western outskirts candidate,"{""geodesic"":false,""type"":""Point"",""coordinates"":[76.56004298319138,12.279925018149655]}"

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home Preview — Full-Screen Thermal Map Hero | Mysuru Urban Heat Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    :root { --bg: #faf5ec; --panel: #efe5d3; --ink: #2f2a24; --accent: #b4451f; --border: #d8c9ae; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--ink); font-family: "Manrope", sans-serif; font-size: 18px; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+    header { background: var(--panel); border-bottom: 1px solid var(--border); padding: 14px 36px; display: flex; justify-content: space-between; align-items: center; gap: 20px; z-index: 30; }
+    .brand { font-size: 20px; font-weight: 800; color: var(--ink); text-decoration: none; }
+    nav { display: flex; gap: 8px; }
+    nav a { text-decoration: none; color: var(--ink); font-weight: 700; padding: 8px 18px; border-radius: 14px; }
+    nav a.active { background: var(--accent); color: #fff; }
+
+    .hero-stage { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; overflow: hidden; min-height: 0; }
+    #bg-map { position: absolute; inset: 0; z-index: 1; }
+    .scrim { position: absolute; inset: 0; background: rgba(24, 20, 16, 0.42); z-index: 2; pointer-events: none; }
+
+    .hero-content {
+      position: relative; z-index: 10;
+      max-width: 960px; width: 100%;
+      padding: 24px 32px;
+      text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 20px;
+    }
+    h1 {
+      font-size: clamp(44px, 6vw, 84px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.02;
+      color: #faf5ec;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+    }
+    h2 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #efe5d3;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
+    }
+    .pill-search {
+      width: 100%; max-width: 720px;
+      background: #faf5ec;
+      border-radius: 999px;
+      padding: 6px 6px 6px 24px;
+      display: flex; align-items: center; gap: 10px;
+      border: 2px solid var(--border);
+    }
+    .pill-search input {
+      flex: 1; border: none; outline: none; background: transparent;
+      font-family: inherit; font-size: 18px; color: var(--ink);
+    }
+    .pill-search button {
+      background: var(--accent); color: #fff; border: none;
+      border-radius: 999px; padding: 12px 28px;
+      font-family: inherit; font-size: 18px; font-weight: 800; cursor: pointer;
+    }
+    .actions { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+    .btn-outline-light {
+      background: #faf5ec; color: var(--ink);
+      border: 2px solid var(--border); border-radius: 14px;
+      padding: 12px 24px; font-family: inherit; font-size: 18px; font-weight: 700; cursor: pointer;
+    }
+    .btn-accent {
+      background: var(--accent); color: #fff;
+      border: 2px solid var(--accent); border-radius: 14px;
+      padding: 12px 26px; font-family: inherit; font-size: 18px; font-weight: 800;
+      text-decoration: none; cursor: pointer;
+    }
+    .surfaces-label {
+      color: #faf5ec; font-weight: 800; margin-top: 6px;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+    }
+    .surface-pills {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
+    }
+    .surface-pill {
+      background: #efe5d3; color: var(--ink);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 10px 20px; font-weight: 700;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .dot { width: 14px; height: 14px; border-radius: 999px; display: inline-block; }
+
+    footer { background: var(--panel); border-top: 1px solid var(--border); padding: 12px 36px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; z-index: 30; }
+    @media (max-width: 760px) {
+      body { height: auto; overflow: auto; }
+      .hero-stage { min-height: 620px; }
+      .pill-search { border-radius: 18px; flex-direction: column; padding: 12px; }
+      .pill-search input, .pill-search button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#">Mysuru Urban Heat Explorer</a>
+    <nav>
+      <a class="active" href="#">Home</a>
+      <a href="#">Explore Map</a>
+      <a href="#">Compare Areas</a>
+      <a href="#">City Insights</a>
+    </nav>
+  </header>
+
+  <main class="hero-stage">
+    <div id="bg-map"></div>
+    <div class="scrim"></div>
+
+    <div class="hero-content">
+      <h1>Mysuru Urban Heat Explorer</h1>
+      <h2>Check Surface Heat at Any Location</h2>
+
+      <form class="pill-search" onsubmit="return false;">
+        <input type="text" placeholder="Place name or latitude, longitude" />
+        <button type="submit">Search</button>
+      </form>
+
+      <div class="actions">
+        <button class="btn-outline-light" type="button">Use My Current Location</button>
+        <a class="btn-accent" href="#">Explore Map</a>
+      </div>
+
+      <p class="surfaces-label">Coolest to Hottest Surfaces (average, March to May 2024)</p>
+      <div class="surface-pills">
+        <span class="surface-pill"><i class="dot" style="background:#2563eb"></i>Water <strong>— °C</strong></span>
+        <span class="surface-pill"><i class="dot" style="background:#16a34a"></i>Vegetation <strong>— °C</strong></span>
+        <span class="surface-pill"><i class="dot" style="background:#dc2626"></i>Built-up <strong>— °C</strong></span>
+        <span class="surface-pill"><i class="dot" style="background:#d97706"></i>Bare Soil <strong>— °C</strong></span>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div><strong>Mysuru District · March to May 2024</strong> · Thermal-Optical Remote Sensing for Urban Heat Island (UHI) Identification using XGBoost</div>
+    <a href="#" style="color:#b4451f; font-weight:700;">Research Details</a>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const map = L.map("bg-map", {
+      center: [12.26, 76.62],
+      zoom: 11,
+      zoomControl: false,
+      attributionControl: false,
+      dragging: false,
+      scrollWheelZoom: false,
+      doubleClickZoom: false,
+    });
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}").addTo(map);
+    fetch("http://127.0.0.1:8000/api/map/metadata")
+      .then((r) => r.json())
+      .then((meta) => {
+        const url = `http://127.0.0.1:8000/api/map/overlay/lst.png?min_lst=${meta.lst_min}&max_lst=${meta.lst_max}`;
+        L.imageOverlay(url, meta.bounds_4326, { opacity: 0.78 }).addTo(map);
+        map.fitBounds(meta.bounds_4326, { padding: [10, 10] });
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>

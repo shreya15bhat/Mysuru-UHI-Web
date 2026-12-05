@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+rasterio
+numpy
+pandas
+pillow
+shapely
+httpx

@@ -1,0 +1,9 @@
+Cells,Class,Pixels (30 m),Area (km²),Mean LST (°C),SD (°C),Median (°C),P5–P95 (°C)
+All cells,Water,141528,127.4,33.62,3.31,32.88,29.9–39.7
+All cells,Vegetation,2095569,1886.0,39.94,3.04,39.86,35.2–45.0
+All cells,Built-up,589362,530.4,43.46,2.91,43.43,38.7–48.3
+All cells,Bare Soil,4069480,3662.5,45.42,2.83,45.51,40.6–49.9
+Uniform cells,Water,116791,105.1,32.83,2.85,31.93,29.8–38.4
+Uniform cells,Vegetation,1495836,1346.3,39.22,2.86,39.04,34.8–44.1
+Uniform cells,Built-up,256532,230.9,43.51,2.8,43.37,39.3–48.4
+Uniform cells,Bare Soil,3162837,2846.6,45.89,2.66,45.97,41.3–50.1

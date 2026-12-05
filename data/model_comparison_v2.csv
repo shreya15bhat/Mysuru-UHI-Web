@@ -1,0 +1,3 @@
+Model,Overall accuracy (%),Kappa,Macro F1
+XGBoost,98.8,0.984,0.988
+Random Forest,98.85,0.984,0.989

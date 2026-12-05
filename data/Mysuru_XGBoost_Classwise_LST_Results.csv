@@ -1,0 +1,5 @@
+Land-cover class,Valid pixels,Mean LST (°C),Minimum LST (°C),Maximum LST (°C),Area (km²)
+Water,144472,33.81,26.25,52.03,130.02
+Vegetation,1026034,39.22,29.9,53.69,923.43
+Built-up,876573,43.84,26.06,55.88,788.92
+Bare Soil,4848860,44.41,26.82,56.12,4363.97

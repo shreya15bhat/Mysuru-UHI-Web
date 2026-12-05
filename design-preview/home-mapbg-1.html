@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Map-Background Option 1 — Left Hero Overlay | Mysuru Urban Heat Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #faf5ec; --panel: #efe5d3; --ink: #2f2a24; --accent: #b4451f; --border: #d8c9ae; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--ink); font-family: "Manrope", sans-serif; font-size: 18px; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+    header { background: var(--panel); border-bottom: 1px solid var(--border); padding: 14px 36px; display: flex; justify-content: space-between; align-items: center; gap: 20px; z-index: 20; }
+    .brand { font-size: 20px; font-weight: 800; color: var(--ink); text-decoration: none; }
+    nav { display: flex; gap: 8px; }
+    nav a { text-decoration: none; color: var(--ink); font-weight: 700; padding: 8px 18px; border-radius: 14px; }
+    nav a.active { background: var(--accent); color: #fff; }
+    .stage { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: space-between; min-height: 0; overflow: hidden; }
+    /* Full-screen background map layer */
+    .map-bg {
+      position: absolute; inset: 0;
+      background-color: #e9decb;
+      display: flex; align-items: center; justify-content: flex-end;
+      padding-right: 10%;
+      font-weight: 800; color: rgba(47, 42, 36, 0.35); font-size: 24px;
+      z-index: 1;
+    }
+    /* Solid soft left scrim (no gradient) */
+    .content-layer {
+      position: relative; z-index: 10;
+      flex: 1; display: flex; align-items: center; justify-content: space-between;
+      padding: 36px 48px; gap: 40px;
+    }
+    .hero-panel {
+      max-width: 660px; width: 100%;
+      background: rgba(250, 245, 236, 0.94);
+      border-radius: 18px;
+      padding: 34px 38px;
+      display: flex; flex-direction: column; gap: 18px;
+    }
+    h1 { font-size: clamp(40px, 4.4vw, 66px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.03; }
+    h2 { font-size: 24px; font-weight: 700; }
+    .row { display: flex; gap: 10px; }
+    input { flex: 1; font-family: inherit; font-size: 18px; padding: 14px 18px; border: 1px solid var(--border); border-radius: 14px; background: #fff; color: var(--ink); }
+    .btn-fill { background: var(--accent); color: #fff; border: none; border-radius: 14px; padding: 14px 24px; font-family: inherit; font-size: 18px; font-weight: 800; cursor: pointer; text-decoration: none; }
+    .btn-out { background: var(--bg); color: var(--ink); border: 1px solid var(--border); border-radius: 14px; padding: 14px 22px; font-family: inherit; font-size: 18px; font-weight: 700; cursor: pointer; }
+    .legend-pill {
+      align-self: flex-end;
+      background: rgba(250, 245, 236, 0.94);
+      border-radius: 14px;
+      padding: 14px 20px;
+      width: 280px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .scale { height: 12px; border-radius: 999px; background: linear-gradient(90deg, #2563eb 0%, #06b6d4 25%, #facc15 50%, #f97316 75%, #b91c1c 100%); }
+    .scale-nums { display: flex; justify-content: space-between; font-weight: 700; }
+    .bottom-bar {
+      position: relative; z-index: 10;
+      background: rgba(239, 229, 211, 0.96);
+      border-top: 1px solid var(--border);
+      padding: 14px 48px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;
+    }
+    .surf-items { display: flex; flex-wrap: wrap; gap: 28px; }
+    .surf-item { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+    .dot { width: 12px; height: 12px; border-radius: 999px; display: inline-block; }
+    footer { background: var(--panel); border-top: 1px solid var(--border); padding: 12px 36px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; z-index: 20; }
+    @media (max-width: 960px) { body { height: auto; overflow: auto; } .content-layer { flex-direction: column; padding: 20px; } .legend-pill { align-self: stretch; width: auto; } .bottom-bar { padding: 16px 20px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#">Mysuru Urban Heat Explorer</a>
+    <nav>
+      <a class="active" href="#">Home</a>
+      <a href="#">Explore Map</a>
+      <a href="#">Compare Areas</a>
+      <a href="#">City Insights</a>
+    </nav>
+  </header>
+
+  <main class="stage">
+    <div class="map-bg">[ Full-Screen Live Mysuru Temperature Map Background ]</div>
+
+    <div class="content-layer">
+      <div class="hero-panel">
+        <h1>Mysuru Urban Heat Explorer</h1>
+        <h2>Check Surface Heat at Any Location</h2>
+        <div class="row">
+          <input type="text" placeholder="Place name or latitude, longitude" />
+          <button class="btn-fill" type="button">Search</button>
+        </div>
+        <div class="row" style="flex-wrap:wrap;">
+          <button class="btn-out" type="button">Use My Current Location</button>
+          <a class="btn-fill" href="#">Explore Map</a>
+        </div>
+        <p>Search by Photon (OpenStreetMap)</p>
+      </div>
+
+      <div class="legend-pill">
+        <strong>2024 Surface Temperature</strong>
+        <div class="scale"></div>
+        <div class="scale-nums"><span>— °C</span><span>— °C</span></div>
+      </div>
+    </div>
+
+    <div class="bottom-bar">
+      <strong>Coolest to Hottest Surfaces (average, March to May 2024)</strong>
+      <div class="surf-items">
+        <span class="surf-item"><i class="dot" style="background:#2563eb"></i>Water <strong>— °C</strong></span>
+        <span class="surf-item"><i class="dot" style="background:#16a34a"></i>Vegetation <strong>— °C</strong></span>
+        <span class="surf-item"><i class="dot" style="background:#dc2626"></i>Built-up <strong>— °C</strong></span>
+        <span class="surf-item"><i class="dot" style="background:#d97706"></i>Bare Soil <strong>— °C</strong></span>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div><strong>Mysuru District · March to May 2024</strong> · Thermal-Optical Remote Sensing for Urban Heat Island (UHI) Identification using XGBoost</div>
+    <a href="#" style="color:#b4451f; font-weight:700;">Research Details</a>
+  </footer>
+</body>
+</html>

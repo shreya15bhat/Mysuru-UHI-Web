@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home Preview v3 — Floating Surface Box | Mysuru Urban Heat Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    :root { --bg: #faf5ec; --panel: #efe5d3; --ink: #2f2a24; --accent: #b4451f; --border: #d8c9ae; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--ink); font-family: "Manrope", sans-serif; font-size: 18px; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+    header { background: var(--panel); border-bottom: 1px solid var(--border); padding: 14px 36px; display: flex; justify-content: space-between; align-items: center; gap: 20px; z-index: 30; flex-shrink: 0; }
+    .brand { font-size: 20px; font-weight: 800; color: var(--ink); text-decoration: none; }
+    nav { display: flex; gap: 8px; }
+    nav a { text-decoration: none; color: var(--ink); font-weight: 700; padding: 8px 18px; border-radius: 14px; }
+    nav a.active { background: var(--accent); color: #fff; }
+
+    .hero-stage { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: space-between; align-items: center; overflow: hidden; min-height: 0; padding: 20px 28px; }
+    #bg-map { position: absolute; inset: 0; z-index: 1; }
+    .scrim { position: absolute; inset: 0; background: rgba(24, 20, 16, 0.45); z-index: 2; pointer-events: none; }
+
+    .hero-content {
+      position: relative; z-index: 10;
+      max-width: 960px; width: 100%;
+      margin: auto 0;
+      text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 16px;
+    }
+    h1 {
+      font-size: clamp(42px, 5.4vw, 76px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.02;
+      color: #faf5ec;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+    }
+    h2 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #efe5d3;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
+    }
+    .pill-search {
+      width: 100%; max-width: 720px;
+      background: #faf5ec;
+      border-radius: 999px;
+      padding: 6px 6px 6px 24px;
+      display: flex; align-items: center; gap: 10px;
+      border: 2px solid var(--border);
+    }
+    .pill-search input {
+      flex: 1; border: none; outline: none; background: transparent;
+      font-family: inherit; font-size: 18px; color: var(--ink);
+    }
+    .pill-search button {
+      background: var(--accent); color: #fff; border: none;
+      border-radius: 999px; padding: 12px 28px;
+      font-family: inherit; font-size: 18px; font-weight: 800; cursor: pointer;
+    }
+    .actions { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+    .btn-outline-light {
+      background: #faf5ec; color: var(--ink);
+      border: 2px solid var(--border); border-radius: 14px;
+      padding: 12px 24px; font-family: inherit; font-size: 18px; font-weight: 700; cursor: pointer;
+    }
+    .btn-accent {
+      background: var(--accent); color: #fff;
+      border: 2px solid var(--accent); border-radius: 14px;
+      padding: 12px 26px; font-family: inherit; font-size: 18px; font-weight: 800;
+      text-decoration: none; cursor: pointer;
+    }
+
+    /* Floating Rounded Box inside Map Stage */
+    .surfaces-box {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 1360px;
+      background: #efe5d3;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 20px;
+    }
+    .surfaces-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+    .surfaces-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .surface-card {
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+    }
+    .surface-name { display: flex; align-items: center; gap: 10px; }
+    .dot { width: 14px; height: 14px; border-radius: 999px; display: inline-block; }
+
+    footer { background: var(--panel); border-top: 1px solid var(--border); padding: 12px 36px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; z-index: 30; flex-shrink: 0; }
+    @media (max-width: 960px) {
+      body { height: auto; overflow: auto; }
+      .hero-stage { min-height: 600px; gap: 24px; }
+      .surfaces-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .surfaces-grid { grid-template-columns: 1fr; }
+      .pill-search { border-radius: 18px; flex-direction: column; padding: 12px; }
+      .pill-search input, .pill-search button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#">Mysuru Urban Heat Explorer</a>
+    <nav>
+      <a class="active" href="#">Home</a>
+      <a href="#">Explore Map</a>
+      <a href="#">Compare Areas</a>
+      <a href="#">City Insights</a>
+    </nav>
+  </header>
+
+  <main class="hero-stage">
+    <div id="bg-map"></div>
+    <div class="scrim"></div>
+
+    <div class="hero-content">
+      <h1>Mysuru Urban Heat Explorer</h1>
+      <h2>Check Surface Heat at Any Location</h2>
+
+      <form class="pill-search" onsubmit="return false;">
+        <input type="text" placeholder="Place name or latitude, longitude" />
+        <button type="submit">Search</button>
+      </form>
+
+      <p style="color:#efe5d3; font-weight:600;">Search by Photon (OpenStreetMap)</p>
+
+      <div class="actions">
+        <button class="btn-outline-light" type="button">Use My Current Location</button>
+        <a class="btn-accent" href="#">Explore Map</a>
+      </div>
+    </div>
+
+    <section class="surfaces-box">
+      <div class="surfaces-title">Coolest to Hottest Surfaces (average, March to May 2024)</div>
+      <div class="surfaces-grid" id="surfaces-grid">
+        <div class="surface-card"><span class="surface-name"><i class="dot" style="background:#2563eb"></i>Water</span><strong>— °C</strong></div>
+        <div class="surface-card"><span class="surface-name"><i class="dot" style="background:#16a34a"></i>Vegetation</span><strong>— °C</strong></div>
+        <div class="surface-card"><span class="surface-name"><i class="dot" style="background:#dc2626"></i>Built-up</span><strong>— °C</strong></div>
+        <div class="surface-card"><span class="surface-name"><i class="dot" style="background:#d97706"></i>Bare Soil</span><strong>— °C</strong></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div><strong>Mysuru District · March to May 2024</strong> · Thermal-Optical Remote Sensing for Urban Heat Island (UHI) Identification using XGBoost</div>
+    <a href="#" style="color:#b4451f; font-weight:700;">Research Details</a>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const map = L.map("bg-map", {
+      center: [12.26, 76.62],
+      zoom: 11,
+      zoomControl: false,
+      attributionControl: false,
+      dragging: false,
+      scrollWheelZoom: false,
+      doubleClickZoom: false,
+    });
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}").addTo(map);
+    fetch("http://127.0.0.1:8000/api/map/metadata")
+      .then((r) => r.json())
+      .then((meta) => {
+        const url = `http://127.0.0.1:8000/api/map/overlay/lst.png?min_lst=${meta.lst_min}&max_lst=${meta.lst_max}`;
+        L.imageOverlay(url, meta.bounds_4326, { opacity: 0.78 }).addTo(map);
+        map.fitBounds(meta.bounds_4326, { padding: [10, 10] });
+      })
+      .catch(() => {});
+
+    const COLORS = { Water: "#2563eb", Vegetation: "#16a34a", "Built-up": "#dc2626", "Bare Soil": "#d97706" };
+    fetch("http://127.0.0.1:8000/api/analysis/temperature")
+      .then((r) => r.json())
+      .then((data) => {
+        const sorted = [...data.classes].sort((a, b) => a.mean - b.mean);
+        const grid = document.getElementById("surfaces-grid");
+        grid.innerHTML = sorted
+          .map(
+            (c) => `<div class="surface-card"><span class="surface-name"><i class="dot" style="background:${COLORS[c.class_name]}"></i>${c.class_name}</span><strong>${c.mean.toFixed(2)} °C</strong></div>`
+          )
+          .join("");
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>

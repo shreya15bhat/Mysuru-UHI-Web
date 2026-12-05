@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design B — Architectural Atlas | Mysuru Urban Heat Explorer</title>
+  <style>
+    :root {
+      --bg: #faf5ec;
+      --panel: #efe5d3;
+      --ink: #2f2a24;
+      --accent: #b4451f;
+      --border: #d8c9ae;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-size: 18px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .preview-banner {
+      background: var(--ink);
+      color: var(--bg);
+      padding: 12px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .preview-banner a { color: var(--panel); text-decoration: underline; }
+
+    /* Underlined Tab Navigation */
+    header {
+      background: var(--panel);
+      border-bottom: 2px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 36px;
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--ink);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      padding: 18px 0;
+    }
+    nav { display: flex; gap: 28px; flex-wrap: wrap; }
+    nav a {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      padding: 18px 2px;
+      border-bottom: 4px solid transparent;
+    }
+    nav a.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Home */
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 40px 36px 56px;
+    }
+    .hero-band {
+      background: var(--panel);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 40px;
+      margin-bottom: 36px;
+    }
+    .hero-title {
+      font-size: clamp(44px, 6vw, 84px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.03;
+    }
+    .home-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 36px;
+      align-items: stretch;
+      margin-bottom: 44px;
+    }
+    .left-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--panel);
+      padding: 32px;
+    }
+    .section-h2 {
+      font-size: 30px;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+    .search-stack { display: flex; flex-direction: column; gap: 14px; }
+    .search-row { display: flex; gap: 10px; }
+    .search-input {
+      flex: 1;
+      font-family: inherit;
+      font-size: 18px;
+      padding: 14px 16px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border: 2px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 13px 22px;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      display: inline-block;
+    }
+    .btn-outline {
+      background: var(--bg);
+      color: var(--ink);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 22px;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      display: inline-block;
+    }
+    .btn-outline:hover { border-color: var(--accent); }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .preview-box {
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--panel);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .map-placeholder {
+      flex: 1;
+      min-height: 360px;
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+    }
+    .temp-scale {
+      height: 18px;
+      border-radius: var(--radius);
+      border: 2px solid var(--border);
+      background: linear-gradient(90deg, #2563eb 0%, #06b6d4 25%, #facc15 50%, #f97316 75%, #b91c1c 100%);
+    }
+    .scale-labels {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Unified Horizontal Strip for Coolest to Hottest */
+    .surfaces-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--panel);
+      overflow: hidden;
+      margin: 18px 0 14px;
+    }
+    .strip-cell {
+      padding: 24px 26px;
+      border-right: 2px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .strip-cell:last-child { border-right: none; }
+    .strip-head { display: flex; align-items: center; gap: 10px; font-weight: 800; }
+    .swatch { width: 18px; height: 18px; border: 1px solid var(--border); }
+    .strip-val { font-size: 30px; font-weight: 900; font-variant-numeric: tabular-nums; }
+
+    /* Explore Map Section Preview */
+    .explore-frame {
+      border-top: 2px solid var(--border);
+      margin-top: 32px;
+    }
+    .explore-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      height: 760px;
+      border-bottom: 2px solid var(--border);
+    }
+    .explore-map-pane {
+      background: var(--bg);
+      border-right: 2px solid var(--border);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+    }
+    .explore-side-pane {
+      background: var(--panel);
+      overflow-y: auto;
+    }
+    .side-block {
+      padding: 22px 26px;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .side-title {
+      font-size: 18px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--bg);
+    }
+    .segmented span {
+      text-align: center;
+      padding: 10px 8px;
+      font-weight: 800;
+      border-right: 2px solid var(--border);
+    }
+    .segmented span:last-child { border-right: none; }
+    .segmented span.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .inspector-box {
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .kv-row:last-child { border-bottom: none; }
+    footer {
+      background: var(--panel);
+      border-top: 2px solid var(--border);
+      padding: 24px 36px;
+    }
+    .footer-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    @media (max-width: 960px) {
+      .home-grid, .surfaces-strip, .explore-split { grid-template-columns: 1fr; height: auto; }
+      .strip-cell { border-right: none; border-bottom: 2px solid var(--border); }
+      .strip-cell:last-child { border-bottom: none; }
+      .explore-map-pane { height: 380px; border-right: none; border-bottom: 2px solid var(--border); }
+      .segmented { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-banner">
+    <span>Design B — Architectural Atlas (Proposal Preview)</span>
+    <a href="#explore-preview">Jump to Explore Map Preview</a>
+  </div>
+
+  <!-- HOME PAGE PREVIEW -->
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="#">Mysuru Urban Heat Explorer</a>
+      <nav>
+        <a class="active" href="#">Home</a>
+        <a href="#explore-preview">Explore Map</a>
+        <a href="#">Compare Areas</a>
+        <a href="#">City Insights</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero-band">
+      <h1 class="hero-title">Mysuru Urban Heat Explorer</h1>
+    </div>
+
+    <div class="home-grid">
+      <div class="left-col">
+        <div class="search-stack">
+          <h2 class="section-h2">Check Surface Heat at Any Location</h2>
+          <div class="search-row">
+            <input class="search-input" type="text" placeholder="Place name or latitude, longitude" />
+            <button class="btn-primary" type="button">Search</button>
+          </div>
+          <p>Search by Photon (OpenStreetMap)</p>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-primary" type="button">Use My Current Location</button>
+          <a class="btn-outline" href="#explore-preview">Explore Map</a>
+        </div>
+      </div>
+
+      <div class="preview-box">
+        <span style="font-size:20px; font-weight:900;">2024 Surface Temperature Preview</span>
+        <div class="map-placeholder">[ Live Temperature Map Preview ]</div>
+        <div class="temp-scale"></div>
+        <div class="scale-labels">
+          <span>— °C</span>
+          <span>— °C</span>
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <h2 class="section-h2">Coolest to Hottest Surfaces</h2>
+      <div class="surfaces-strip">
+        <div class="strip-cell">
+          <div class="strip-head"><span class="swatch" style="background:#2563eb"></span>Water</div>
+          <div class="strip-val">— °C</div>
+        </div>
+        <div class="strip-cell">
+          <div class="strip-head"><span class="swatch" style="background:#16a34a"></span>Vegetation</div>
+          <div class="strip-val">— °C</div>
+        </div>
+        <div class="strip-cell">
+          <div class="strip-head"><span class="swatch" style="background:#dc2626"></span>Built-up</div>
+          <div class="strip-val">— °C</div>
+        </div>
+        <div class="strip-cell">
+          <div class="strip-head"><span class="swatch" style="background:#d97706"></span>Bare Soil</div>
+          <div class="strip-val">— °C</div>
+        </div>
+      </div>
+      <p><strong>Average daytime surface temperature, March to May 2024.</strong></p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <p><strong>Mysuru District · March to May 2024</strong></p>
+        <p>Thermal-Optical Remote Sensing for Urban Heat Island (UHI) Identification using XGBoost</p>
+      </div>
+      <a href="#" style="color:#b4451f; font-weight:800;">Research Details</a>
+    </div>
+  </footer>
+
+  <!-- EXPLORE MAP PAGE PREVIEW -->
+  <section id="explore-preview" class="explore-frame">
+    <header>
+      <div class="nav-wrap">
+        <a class="brand" href="#">Mysuru Urban Heat Explorer</a>
+        <nav>
+          <a href="#">Home</a>
+          <a class="active" href="#">Explore Map</a>
+          <a href="#">Compare Areas</a>
+          <a href="#">City Insights</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="explore-split">
+      <div class="explore-map-pane">
+        [ Full-Height Interactive Mysuru Map ]
+      </div>
+
+      <aside class="explore-side-pane">
+        <div class="side-block">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="side-title">Find Location</span>
+            <button class="btn-outline" style="padding:8px 16px;" type="button">Reset View</button>
+          </div>
+          <div class="search-row">
+            <input class="search-input" type="text" placeholder="Place name or latitude, longitude" />
+            <button class="btn-primary" type="button">Search</button>
+          </div>
+          <div class="btn-row" style="justify-content:space-between; align-items:center;">
+            <button class="btn-primary" type="button">Use My Current Location</button>
+            <span>Search by Photon (OpenStreetMap)</span>
+          </div>
+        </div>
+
+        <div class="side-block">
+          <span class="side-title">Selected Location</span>
+          <div class="inspector-box">
+            <strong>—</strong>
+            <div>
+              <div class="kv-row"><span>Latitude</span><strong>—</strong></div>
+              <div class="kv-row"><span>Longitude</span><strong>—</strong></div>
+              <div class="kv-row"><span>Surface temperature</span><strong>— °C</strong></div>
+              <div class="kv-row"><span>Estimated land cover</span><strong>—</strong></div>
+            </div>
+            <p>Daytime land surface temperature, not air temperature. Estimated land cover. Built-up and bare soil are sometimes confused.</p>
+            <button class="btn-primary" type="button">Download Location CSV</button>
+          </div>
+        </div>
+
+        <div class="side-block">
+          <span class="side-title">Map Layer</span>
+          <div class="segmented">
+            <span>Map</span>
+            <span class="active">Temperature</span>
+            <span>Land Cover</span>
+            <span>Satellite</span>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; font-weight:800; margin-bottom:6px;">
+              <span>Layer opacity</span><span>60%</span>
+            </div>
+            <div style="height:6px; background:var(--border); border-radius:999px;"></div>
+          </div>
+          <label style="display:flex; align-items:center; gap:10px; font-weight:800;">
+            <input type="checkbox" checked /> Mysuru study boundary
+          </label>
+        </div>
+
+        <div class="side-block">
+          <span class="side-title">Legend</span>
+          <div class="temp-scale"></div>
+          <div class="scale-labels">
+            <span>— °C</span><span>— °C</span><span>— °C</span>
+          </div>
+          <p>Daytime land surface temperature, not air temperature.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</body>
+</html>

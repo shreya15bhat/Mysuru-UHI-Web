@@ -1,0 +1,6 @@
+Zone,Land Cover,Cells,Area (km²),Mean LST (°C)
+Urban,Vegetation,8019,7.217099999999999,38.91723
+Urban,Built-up,72744,65.4696,42.288605
+Urban,Bare Soil,6379,5.741099999999999,44.618797
+Rural,Vegetation,45209,40.6881,42.06527
+Rural,Bare Soil,197460,177.714,46.211773
